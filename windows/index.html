@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>정운 — Portfolio · 창으로 보기</title>
+<meta name="description" content="정운의 포트폴리오를 바탕화면의 창으로 엽니다. 내용은 한 장짜리 포트폴리오와 같습니다.">
+<meta property="og:title" content="정운 — Portfolio · 창으로 보기">
+<meta property="og:description" content="문서를 다루는 일을 에이전트로 돌리고 그 결과가 정말 맞는지 재는 하네스를 만듭니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://serenwoon.github.io/portfolio/windows/">
+<meta property="og:image" content="https://serenwoon.github.io/portfolio/assets/bw-intro-sheet-21x8.png">
+<meta name="theme-color" content="#0E0E0E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161616'/%3E%3Cpath d='M10 32H54M54 32C47 31 42 26 40 20M54 32C47 33 42 38 40 44' fill='none' stroke='%23EDEDED' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style id="shell">
+/*
+  창으로 보기 — 한 장짜리 포트폴리오(../index.html)의 장을 그대로 불러와 창에 담는다.
+  내용과 장 안의 디자인은 본 페이지의 것을 쓰고, 이 파일은 바탕화면 · 창 · 작업 표시줄만 그린다.
+  색은 본 페이지처럼 R = G = B 뿐이다. 그림자와 둥근 모서리 없이 명도로만 앞뒤를 가른다.
+*/
+:root {
+  --ink-950: #0E0E0E; --ink-900: #161616; --ink-800: #1F1F1F; --ink-700: #2E2E2E;
+  --gray-600: #5C5C5C; --gray-500: #6B6B6B; --gray-400: #8A8A8A; --gray-300: #A3A3A3;
+  --paper-200: #D6D6D6; --paper-100: #EDEDED; --paper-50: #F4F4F4; --white: #FFFFFF;
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --task: 48px;
+}
+html, body { height: 100%; }
+body.desk {
+  margin: 0; overflow: hidden; background: var(--ink-950); color: var(--paper-100);
+  font-family: var(--font); font-size: 15px; line-height: 1.5;
+  word-break: keep-all; -webkit-font-smoothing: antialiased;
+}
+:where(.desk button) { font: inherit; color: inherit; }
+.desk :focus-visible { outline: 1px solid var(--paper-100); outline-offset: 2px; }
+
+/* 바탕화면 — 표지의 화살표와 제목을 벽지로 깐다. 창이 열려도 가장자리로 비친다 */
+.wall { position: fixed; inset: 0 0 var(--task) 0; overflow: hidden; pointer-events: none; }
+.wall .hero {
+  position: absolute; left: clamp(232px, 18vw, 280px); right: clamp(20px, 4vw, 72px); bottom: clamp(12px, 3vh, 40px);
+  display: flex; align-items: center; gap: 0.1em;
+  font-size: clamp(96px, 19vw, 340px); color: var(--ink-800);
+}
+.wall .hero .arrow { width: 1.05em; flex: none; stroke: currentColor; }
+.wall .hero h1 { margin: 0; font-size: 1em; font-weight: 300; line-height: 0.9; letter-spacing: -0.045em; }
+.wall .who {
+  position: absolute; top: clamp(20px, 3vh, 32px); right: clamp(20px, 4vw, 72px);
+  display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right;
+  color: var(--gray-500); font-size: 12px; line-height: 1.3;
+}
+.wall .who b { color: var(--gray-400); font-weight: 600; }
+
+/* 아이콘 — 위에서 아래로 쌓고 넘치면 옆 줄로 */
+.icons {
+  position: fixed; z-index: 1; top: 16px; left: 12px; bottom: calc(var(--task) + 12px);
+  display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, 92px); grid-auto-columns: 100px; gap: 2px 4px;
+  margin: 0; padding: 0; list-style: none;
+}
+.ico {
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px;
+  padding: 8px 4px 4px; background: none; border: 0; cursor: pointer; color: var(--paper-100);
+}
+.ico svg { width: 44px; height: 44px; flex: none; fill: none; stroke: var(--paper-200); stroke-width: 1.5; stroke-linejoin: miter; }
+.ico .n { font-size: 12px; line-height: 1.3; text-align: center; padding: 1px 4px; max-width: 96px; }
+.ico:hover .n, .ico:focus-visible .n, .ico[aria-current="true"] .n { background: var(--paper-100); color: var(--ink-950); }
+.ico:hover svg, .ico:focus-visible svg { stroke: var(--white); }
+.ico:focus-visible { outline: none; }
+
+/* 창 */
+.win {
+  position: fixed; display: flex; flex-direction: column; min-width: 320px; min-height: 240px;
+  background: var(--ink-900); border: 1px solid var(--ink-700);
+}
+.win.is-active { border-color: var(--gray-500); }
+.win[hidden], .win.is-min { display: none; }
+.win.is-max { left: 0 !important; top: 0 !important; width: 100% !important; height: calc(100% - var(--task)) !important; border-width: 0; }
+.win.is-opening { animation: win-in 180ms var(--ease); }
+@keyframes win-in { from { opacity: 0; transform: translateY(8px) scale(0.985); } }
+
+.win-bar {
+  flex: none; height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 0 2px 0 14px; background: var(--ink-800); color: var(--gray-300);
+  cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none;
+}
+.win-bar:active { cursor: grabbing; }
+.win.is-active .win-bar { background: var(--paper-100); color: var(--ink-950); }
+.win-t { min-width: 0; display: flex; align-items: baseline; gap: 10px; white-space: nowrap; overflow: hidden; }
+.win-t b { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.win-t span { font-size: 12px; color: var(--gray-500); overflow: hidden; text-overflow: ellipsis; }
+.win.is-active .win-t span { color: var(--gray-600); }
+.win-btns { flex: none; display: flex; }
+.win-btns button { width: 36px; height: 34px; display: grid; place-items: center; background: none; border: 0; cursor: pointer; }
+.win-btns svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.win-btns button:hover { background: var(--ink-950); color: var(--paper-100); }
+
+.win-tabs { flex: none; display: flex; overflow-x: auto; scrollbar-width: none; background: var(--ink-900); border-bottom: 1px solid var(--ink-700); }
+.win-tabs::-webkit-scrollbar { display: none; }
+.win-tabs button {
+  flex: none; padding: 9px 18px; background: none; border: 0; border-right: 1px solid var(--ink-700);
+  color: var(--gray-400); font-size: 13px; cursor: pointer;
+}
+.win-tabs button:hover { color: var(--paper-100); }
+.win-tabs button[aria-selected="true"] { background: var(--ink-950); color: var(--paper-100); box-shadow: inset 0 -2px 0 var(--paper-100); }
+
+.pane { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; container: pane / inline-size; background: var(--ink-900); }
+.grip { position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; cursor: nwse-resize; touch-action: none; }
+.grip::before, .grip::after { content: ""; position: absolute; right: 4px; bottom: 4px; border-right: 1px solid var(--gray-500); border-bottom: 1px solid var(--gray-500); }
+.grip::before { width: 10px; height: 10px; }
+.grip::after { width: 5px; height: 5px; }
+
+/* 창 안 — 본 페이지의 장을 창 폭에 맞춘다. vw 대신 창 폭(cqi)으로 글자와 여백을 잰다 */
+.pane-in {
+  --fs-xl: clamp(64px, 15cqi, 220px);
+  --fs-lg: clamp(36px, 8.4cqi, 112px);
+  --fs-heading: clamp(24px, 3.4cqi, 40px);
+  --fs-numeral: clamp(20px, 2.6cqi, 30px);
+  --fs-title: clamp(16px, 1.9cqi, 19px);
+  --margin: clamp(18px, 4.4cqi, 56px);
+  --gutter: clamp(10px, 1.8cqi, 22px);
+  --pad: clamp(24px, 5cqi, 64px);
+}
+.pane .spread { min-height: 100%; padding: var(--pad) var(--margin) calc(var(--pad) * 1.25); }
+.pane .spread > .bar { display: none; }
+.pane .spread > .th:first-child, .pane .spread > .ltop:first-child { margin-top: 0; }
+.pane .spread[hidden] { display: none; }
+
+/* 대회 폴더 — 출품작 창을 여는 아이콘 줄과, 목록 제목을 여는 단추 */
+.files { margin-top: 40px; padding: 20px 0 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px; }
+.files .ico { width: 108px; height: auto; color: var(--text); }
+.files .ico svg { stroke: var(--text-2); }
+.files .ico:hover svg, .files .ico:focus-visible svg { stroke: var(--text); }
+.files .ico:hover .n, .files .ico:focus-visible .n { background: var(--text); color: var(--bg); }
+.open-in { padding: 0; background: none; border: 0; cursor: pointer; text-align: left; color: var(--text); }
+.open-in:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* 작업 표시줄 */
+.task {
+  position: fixed; z-index: 100000; left: 0; right: 0; bottom: 0; height: var(--task);
+  display: flex; align-items: stretch; background: var(--ink-900); border-top: 1px solid var(--ink-700);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.task .me { flex: none; display: flex; align-items: center; padding: 0 18px; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; border-right: 1px solid var(--ink-700); }
+.task .open { flex: 1; min-width: 0; display: flex; overflow-x: auto; scrollbar-width: none; margin: 0; padding: 0; list-style: none; }
+.task .open::-webkit-scrollbar { display: none; }
+.task .open button {
+  height: 100%; max-width: 200px; padding: 0 16px; display: flex; align-items: center; gap: 8px;
+  background: none; border: 0; border-right: 1px solid var(--ink-700); color: var(--gray-300);
+  font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+}
+.task .open button:hover { color: var(--paper-100); background: var(--ink-800); }
+.task .open button[aria-pressed="true"] { background: var(--paper-100); color: var(--ink-950); }
+.task .open button.is-min { color: var(--gray-500); }
+.task .side { flex: none; display: flex; align-items: center; gap: 20px; padding: 0 18px; border-left: 1px solid var(--ink-700); font-size: 12px; color: var(--gray-400); }
+.task .side a { color: var(--gray-300); text-decoration: none; }
+.task .side a:hover { color: var(--paper-100); text-decoration: underline; text-underline-offset: 4px; }
+.task .clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 불러오는 중 · 실패 */
+.note { position: fixed; z-index: 3; left: 50%; top: 40%; transform: translate(-50%, -50%); width: min(440px, calc(100% - 32px)); padding: 24px; background: var(--ink-900); border: 1px solid var(--gray-500); font-size: 14px; color: var(--gray-300); }
+.note b { display: block; margin-bottom: 8px; color: var(--paper-100); font-size: 16px; font-weight: 600; }
+.note a { color: var(--paper-100); text-decoration: underline; text-underline-offset: 4px; }
+
+/* 태블릿 — 아이콘 한 줄을 좁힌다 */
+@media (max-width: 1199px) {
+  .wall .who { display: none; }
+}
+
+/* 휴대폰 — 창은 화면을 꽉 채우고, 끌기와 크기 바꾸기는 하지 않는다 */
+@media (max-width: 767px) {
+  :root { --task: 52px; }
+  .icons { right: 12px; bottom: auto; grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; grid-auto-columns: auto; gap: 4px; }
+  .ico { padding: 10px 2px 6px; }
+  .wall .hero { left: 20px; font-size: 27vw; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .wall .hero .arrow { width: 60vw; }
+  .win, .win.is-max { left: 0 !important; top: 0 !important; width: 100% !important; height: calc(100% - var(--task)) !important; border-width: 0; }
+  .win-bar { cursor: default; height: 44px; }
+  .win-btns .b-max, .grip { display: none; }
+  .win-btns button { width: 44px; height: 44px; }
+  .task .me { display: none; }
+  .task .side { gap: 14px; padding: 0 14px; }
+  .task .clock { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .win.is-opening { animation: none; }
+}
+</style>
+</head>
+<body class="desk">
+<div class="wall" aria-hidden="true">
+  <div class="hero">
+    <svg class="arrow" viewBox="0 0 160 48" fill="none" stroke-width="3" stroke-linecap="round"><path d="M2 24 H156"/><path d="M156 24 C140 22 128 12 124 2"/><path d="M156 24 C140 26 128 36 124 46"/></svg>
+    <h1>Portfolio</h1>
+  </div>
+  <div class="who"><b>정운 JeongWoon</b><span id="tagline"></span></div>
+</div>
+
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;">정운 포트폴리오 — 창으로 보기</h1>
+<ul class="icons" id="icons" aria-label="바탕화면"></ul>
+<div id="desk"></div>
+
+<nav class="task" aria-label="작업 표시줄">
+  <div class="me">정운</div>
+  <ul class="open" id="open" aria-label="열린 창"></ul>
+  <div class="side">
+    <a href="../">한 장으로 보기</a>
+    <span class="clock" id="clock"></span>
+  </div>
+</nav>
+
+<div class="note" id="note" role="status"><b>불러오는 중</b>포트폴리오의 장을 창으로 옮기고 있습니다.</div>
+<noscript><div class="note"><b>창으로 보려면 자바스크립트가 필요합니다</b><a href="../">한 장짜리 포트폴리오로 보기</a></div></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var SRC = '../index.html';
+
+  // 바탕화면에 놓는 것. tabs 는 [본 페이지 장의 aria-labelledby, 탭 이름]
+  var DESK = [
+    { id: 'intro', icon: 'doc', label: '소개', title: 'Introduction', tabs: [['h-intro']] },
+    { id: 'pms', icon: 'app', label: 'PMS', title: 'PMS', tabs: [['h-pms', '제품'], ['h-pms-screens', '화면'], ['h-pms-checks', '검사와 평가']] },
+    { id: 'quote', icon: 'app', label: 'quote-review', title: 'quote-review', tabs: [['h-featured']] },
+    { id: 'harness', icon: 'folder', label: '검증 하네스', title: 'Harnesses', tabs: [['h-harnesses']] },
+    { id: 'vault', icon: 'folder', label: '지식 볼트', title: 'Vault', tabs: [['h-vault']] },
+    { id: 'shipped', icon: 'folder', label: '배포와 도구', title: 'Shipped', tabs: [['h-shipped']] },
+    { id: 'game', icon: 'app', label: '야구 커리어 게임', title: '야구 커리어 게임', tabs: [['h-game']] },
+    { id: 'contests', icon: 'folder', label: '대회', title: 'Experience', tabs: [['h-experience']], folder: true },
+    { id: 'education', icon: 'doc', label: '학력', title: 'Education', tabs: [['h-education']] },
+    { id: 'contact', icon: 'doc', label: '연락처', title: 'Contact', tabs: [['h-contact']] }
+  ];
+  // 대회 폴더 안. match 는 대회 목록 제목의 앞부분
+  var WORKS = [
+    { id: 'solar', icon: 'app', label: 'Solar for Bid', title: 'Solar for Bid', match: 'JunctionX', tabs: [['h-solar', '제품'], ['h-solar-deck', '화면 시안'], ['h-solar-pipeline', '파이프라인']] },
+    { id: 'onestep', icon: 'app', label: '다시, 한 걸음', title: '다시, 한 걸음', match: 'MABC', tabs: [['h-onestep', '제품'], ['h-onestep-deck', '발표 자료'], ['h-onestep-split', '판단 분담']] },
+    { id: 'miri', icon: 'app', label: '미리창구', title: '미리창구', match: '원티드', tabs: [['h-miri', '제품'], ['h-miri-screens', '대시보드'], ['h-miri-data', '데이터']] },
+    { id: 'lotte', icon: 'app', label: '숨은 단골', title: '숨은 단골', match: 'LOTTE', tabs: [['h-lotte']] },
+    { id: 'drivewell', icon: 'app', label: 'Drive Well', title: 'Drive Well', match: '현대자동차그룹', tabs: [['h-drivewell']] },
+    { id: 'maeul', icon: 'app', label: '우리 마을 진단서', title: '우리 마을 진단서', match: '제주', tabs: [['h-maeul']] },
+    { id: 'sumu', icon: 'app', label: '데이터 스무고개', title: '데이터 스무고개', match: '통합데이터플랫폼', tabs: [['h-sumu']] }
+  ];
+  var ALL = {};
+  DESK.concat(WORKS).forEach(function (a) { ALL[a.id] = a; });
+
+  var ICONS = {
+    doc: '<path d="M10 4h17l8 8v28H10z"/><path d="M27 4v8h8"/><path d="M15 20h15M15 25h15M15 30h10"/>',
+    folder: '<path d="M4 10h14l3 4h19v22H4z"/><path d="M4 18h36"/>',
+    app: '<path d="M5 7h34v30H5z"/><path d="M5 13h34"/><path d="M9 10h2M13 10h2"/>'
+  };
+  var GLYPH = {
+    min: '<path d="M1 11h10"/>',
+    max: '<path d="M1.5 1.5h9v9h-9z"/>',
+    close: '<path d="M1 1l10 10M11 1L1 11"/>'
+  };
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var phone = window.matchMedia('(max-width: 767px)');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var desk = $('#desk'), openList = $('#open'), note = $('#note');
+  var sections = {};      // aria-labelledby → 본 페이지 장
+  var wins = {};          // id → 창 요소
+  var order = [];         // 여는 순서(작업 표시줄)
+  var z = 10, opened = 0;
+
+  function el(tag, attrs, html) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function svg(paths, box) { return '<svg viewBox="' + (box || '0 0 44 44') + '" aria-hidden="true">' + paths + '</svg>'; }
+
+  function iconButton(app) {
+    var b = el('button', { type: 'button', 'class': 'ico', 'data-open': app.id }, svg(ICONS[app.icon]) + '<span class="n"></span>');
+    b.querySelector('.n').textContent = app.label;
+    return b;
+  }
+
+  // 본 페이지의 CSS 를 창 안에서 쓸 수 있게 바꾼다 — 화면 폭 기준(미디어 쿼리)을 창 폭 기준(컨테이너 쿼리)으로
+  function adaptCss(css) {
+    css = css.replace(/@media \(max-width: 1199px\) \{ :root \{([^}]*)\} \}/, '@container pane (max-width: 1099px) { .pane-in {$1} }');
+    css = css.replace(/@media \(max-width: 767px\) \{ :root \{([^}]*)\} \}/, '@container pane (max-width: 719px) { .pane-in {$1} }');
+    css = css.replace(/@media \(max-width: 1199px\) \{/g, '@container pane (max-width: 1099px) {');
+    css = css.replace(/@media \(max-width: 767px\) \{/g, '@container pane (max-width: 719px) {');
+    css = css.replace(/(^|\n)html \{[^}]*\}/, '$1').replace(/(^|\n)body \{[^}]*\}/, '$1');
+    return css;
+  }
+
+  function fixUrls(root) {
+    root.querySelectorAll('img[src]').forEach(function (i) {
+      var s = i.getAttribute('src');
+      if (!/^(https?:|data:|\/)/.test(s)) i.setAttribute('src', '../' + s);
+      i.setAttribute('loading', 'lazy');
+    });
+    root.querySelectorAll('source[srcset]').forEach(function (i) {
+      var s = i.getAttribute('srcset');
+      if (!/^(https?:|data:|\/)/.test(s)) i.setAttribute('srcset', '../' + s);
+    });
+    root.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (/^https?:/.test(h)) { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
+      else if (!/^(mailto:|#)/.test(h)) a.setAttribute('href', '../' + h);
+    });
+  }
+
+  // 대회 폴더 — 출품작 아이콘 줄을 넣고, 목록 제목 중 창이 있는 것은 여는 단추로 바꾼다
+  function dressFolder(sec) {
+    var files = el('div', { 'class': 'files', role: 'group', 'aria-label': '출품작 창' });
+    WORKS.forEach(function (w) { files.appendChild(iconButton(w)); });
+    var top = sec.querySelector('.ltop');
+    if (top) top.insertAdjacentElement('afterend', files); else sec.appendChild(files);
+    sec.querySelectorAll('.entry').forEach(function (en) {
+      var t = en.querySelector('.title');
+      if (!t) return;
+      var w = WORKS.filter(function (x) { return t.textContent.indexOf(x.match) === 0; })[0];
+      if (!w) return;
+      var b = el('button', { type: 'button', 'class': 'title open-in', 'data-open': w.id });
+      b.textContent = t.textContent;
+      b.setAttribute('aria-label', t.textContent + ' — ' + w.label + ' 창 열기');
+      t.replaceWith(b);
+    });
+  }
+
+  function area() {
+    return { w: window.innerWidth, h: window.innerHeight - parseInt(getComputedStyle(document.documentElement).getPropertyValue('--task'), 10) };
+  }
+
+  function place(win) {
+    var a = area(), ic = $('#icons').getBoundingClientRect();
+    var left0 = Math.min(ic.right + 24, a.w * 0.3);
+    var w = Math.min(1000, a.w - left0 - 96), h = Math.min(700, a.h - 140);
+    w = Math.max(w, Math.min(560, a.w - 32)); h = Math.max(h, Math.min(420, a.h - 24));
+    var step = (opened % 6) * 32;
+    var x = Math.min(left0 + step, a.w - w - 16), y = Math.min(20 + step, a.h - h - 12);
+    win.style.left = Math.max(8, x) + 'px'; win.style.top = Math.max(8, y) + 'px';
+    win.style.width = w + 'px'; win.style.height = h + 'px';
+    opened++;
+  }
+
+  function build(app) {
+    var first = sections[app.tabs[0][0]];
+    var ko = first && first.querySelector('.th .ko');
+    var tid = 'wt-' + app.id;
+    var win = el('section', { 'class': 'win', role: 'dialog', 'aria-labelledby': tid, 'data-id': app.id, tabindex: '-1' });
+    var bar = el('header', { 'class': 'win-bar' },
+      '<span class="win-t" id="' + tid + '"><b></b><span></span></span>' +
+      '<span class="win-btns">' +
+      '<button type="button" class="b-min" aria-label="내리기">' + svg(GLYPH.min, '0 0 12 12') + '</button>' +
+      '<button type="button" class="b-max" aria-label="크게">' + svg(GLYPH.max, '0 0 12 12') + '</button>' +
+      '<button type="button" class="b-close" aria-label="닫기">' + svg(GLYPH.close, '0 0 12 12') + '</button>' +
+      '</span>');
+    bar.querySelector('b').textContent = app.title;
+    bar.querySelector('.win-t span').textContent = ko ? ko.textContent : '';
+    win.appendChild(bar);
+
+    var pane = el('div', { 'class': 'pane' }), inner = el('div', { 'class': 'pane-in' });
+    var tabs = null;
+    if (app.tabs.length > 1) {
+      tabs = el('div', { 'class': 'win-tabs', role: 'tablist', 'aria-label': app.title });
+      win.appendChild(tabs);
+    }
+    app.tabs.forEach(function (t, i) {
+      var src = sections[t[0]];
+      if (!src) return;
+      var sec = src.cloneNode(true);
+      var pid = 'tp-' + app.id + '-' + i;
+      sec.id = pid;
+      if (tabs) {
+        var tb = el('button', { type: 'button', role: 'tab', 'aria-controls': pid, 'aria-selected': i === 0 ? 'true' : 'false', tabindex: i === 0 ? '0' : '-1' });
+        tb.textContent = t[1] || t[0];
+        tb.addEventListener('click', function () { selectTab(win, i); });
+        tabs.appendChild(tb);
+        sec.setAttribute('role', 'tabpanel');
+        if (i) sec.hidden = true;
+      }
+      if (app.folder) dressFolder(sec);
+      inner.appendChild(sec);
+    });
+    pane.appendChild(inner);
+    win.appendChild(pane);
+    win.appendChild(el('span', { 'class': 'grip', 'aria-hidden': 'true' }));
+
+    if (tabs) tabs.addEventListener('keydown', function (e) {
+      var n = app.tabs.length, cur = Number(win.dataset.tab || 0);
+      if (e.key === 'ArrowRight') { selectTab(win, (cur + 1) % n, true); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { selectTab(win, (cur + n - 1) % n, true); e.preventDefault(); }
+    });
+    bar.querySelector('.b-min').addEventListener('click', function (e) { e.stopPropagation(); minimize(app.id); });
+    bar.querySelector('.b-max').addEventListener('click', function (e) { e.stopPropagation(); toggleMax(win); });
+    bar.querySelector('.b-close').addEventListener('click', function (e) { e.stopPropagation(); close(app.id); });
+    bar.addEventListener('dblclick', function (e) { if (!e.target.closest('button')) toggleMax(win); });
+    win.addEventListener('pointerdown', function () { activate(app.id); }, true);
+    drag(win, bar);
+    resize(win, win.querySelector('.grip'));
+    place(win);
+    desk.appendChild(win);
+    return win;
+  }
+
+  function selectTab(win, i, focus) {
+    win.dataset.tab = i;
+    var bs = win.querySelectorAll('.win-tabs [role=tab]');
+    bs.forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+    win.querySelectorAll('.pane-in > .spread').forEach(function (s, k) { s.hidden = k !== i; });
+    win.querySelector('.pane').scrollTop = 0;
+    if (focus && bs[i]) bs[i].focus();
+  }
+
+  function open(id) {
+    var app = ALL[id];
+    if (!app) return;
+    var win = wins[id];
+    if (!win) {
+      win = wins[id] = build(app);
+      if (!reduce.matches) {
+        win.classList.add('is-opening');
+        win.addEventListener('animationend', function () { win.classList.remove('is-opening'); }, { once: true });
+      }
+    }
+    win.hidden = false;
+    win.classList.remove('is-min');
+    if (order.indexOf(id) < 0) order.push(id);
+    activate(id);
+    win.focus({ preventScroll: true });
+  }
+
+  function activate(id) {
+    Object.keys(wins).forEach(function (k) { wins[k].classList.toggle('is-active', k === id); });
+    if (wins[id]) { wins[id].style.zIndex = ++z; if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id); }
+    document.querySelectorAll('.icons .ico').forEach(function (b) { b.setAttribute('aria-current', b.dataset.open === id ? 'true' : 'false'); });
+    renderTask(id);
+  }
+
+  function topVisible(except) {
+    var best = null, bz = -1;
+    order.forEach(function (k) {
+      var w = wins[k];
+      if (k === except || !w || w.hidden || w.classList.contains('is-min')) return;
+      var zi = Number(w.style.zIndex || 0);
+      if (zi > bz) { bz = zi; best = k; }
+    });
+    return best;
+  }
+
+  function minimize(id) {
+    wins[id].classList.add('is-min');
+    var next = topVisible(id);
+    if (next) activate(next); else { activate(null); renderTask(null); }
+  }
+
+  function close(id) {
+    var w = wins[id];
+    w.hidden = true; w.classList.remove('is-max');
+    order = order.filter(function (k) { return k !== id; });
+    var next = topVisible(id);
+    if (next) activate(next);
+    else { activate(null); history.replaceState(null, '', location.pathname + location.search); }
+    var ico = document.querySelector('.icons [data-open="' + id + '"]');
+    if (ico) ico.focus({ preventScroll: true });
+  }
+
+  function toggleMax(win) {
+    if (phone.matches) return;
+    win.classList.toggle('is-max');
+    win.querySelector('.b-max').setAttribute('aria-label', win.classList.contains('is-max') ? '원래 크기로' : '크게');
+  }
+
+  function renderTask(active) {
+    openList.innerHTML = '';
+    order.forEach(function (k) {
+      var w = wins[k], li = el('li'), b = el('button', { type: 'button' });
+      b.textContent = ALL[k].title;
+      var on = k === active && !w.classList.contains('is-min');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (w.classList.contains('is-min')) b.classList.add('is-min');
+      b.addEventListener('click', function () { if (on) minimize(k); else open(k); });
+      li.appendChild(b); openList.appendChild(li);
+    });
+  }
+
+  function drag(win, handle) {
+    var sx, sy, ox, oy, on = false;
+    handle.addEventListener('pointerdown', function (e) {
+      if (phone.matches || win.classList.contains('is-max') || e.button !== 0 || e.target.closest('button')) return;
+      on = true; sx = e.clientX; sy = e.clientY; ox = win.offsetLeft; oy = win.offsetTop;
+      handle.setPointerCapture(e.pointerId);
+    });
+    handle.addEventListener('pointermove', function (e) {
+      if (!on) return;
+      var a = area();
+      var x = Math.min(Math.max(ox + e.clientX - sx, 120 - win.offsetWidth), a.w - 120);
+      var y = Math.min(Math.max(oy + e.clientY - sy, 0), a.h - 38);
+      win.style.left = x + 'px'; win.style.top = y + 'px';
+    });
+    ['pointerup', 'pointercancel'].forEach(function (t) { handle.addEventListener(t, function () { on = false; }); });
+  }
+
+  function resize(win, grip) {
+    var sx, sy, ow, oh, on = false;
+    grip.addEventListener('pointerdown', function (e) {
+      if (phone.matches || win.classList.contains('is-max')) return;
+      on = true; sx = e.clientX; sy = e.clientY; ow = win.offsetWidth; oh = win.offsetHeight;
+      grip.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    grip.addEventListener('pointermove', function (e) {
+      if (!on) return;
+      var a = area();
+      win.style.width = Math.max(320, Math.min(ow + e.clientX - sx, a.w - win.offsetLeft)) + 'px';
+      win.style.height = Math.max(240, Math.min(oh + e.clientY - sy, a.h - win.offsetTop)) + 'px';
+    });
+    ['pointerup', 'pointercancel'].forEach(function (t) { grip.addEventListener(t, function () { on = false; }); });
+  }
+
+  function fail() {
+    note.innerHTML = '<b>포트폴리오를 불러오지 못했습니다</b>이 판은 한 장짜리 포트폴리오의 내용을 불러와 창에 담습니다. 파일을 직접 열었다면 웹 주소로 열어 주세요. <a href="../">한 장짜리 포트폴리오로 보기</a>';
+  }
+
+  // 시작
+  var icons = $('#icons');
+  DESK.forEach(function (a) { var li = el('li'); li.appendChild(iconButton(a)); icons.appendChild(li); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-open]');
+    if (b) { e.preventDefault(); open(b.dataset.open); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var w = document.activeElement && document.activeElement.closest('.win');
+    if (w) close(w.dataset.id);
+  });
+  window.addEventListener('hashchange', function () {
+    var id = location.hash.slice(1);
+    if (ALL[id] && Object.keys(sections).length) open(id);
+  });
+  window.addEventListener('resize', function () {
+    var a = area();
+    Object.keys(wins).forEach(function (k) {
+      var w = wins[k];
+      if (w.offsetLeft > a.w - 120) w.style.left = Math.max(8, a.w - w.offsetWidth - 16) + 'px';
+      if (w.offsetTop > a.h - 38) w.style.top = Math.max(8, a.h - w.offsetHeight - 12) + 'px';
+    });
+  });
+
+  fetch(SRC, { cache: 'no-cache' }).then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.text();
+  }).then(function (text) {
+    var doc = new DOMParser().parseFromString(text, 'text/html');
+    var css = doc.querySelector('style');
+    if (css) {
+      var st = el('style', { id: 'from-page' });
+      st.textContent = adaptCss(css.textContent);
+      document.head.insertBefore(st, $('#shell'));
+    }
+    doc.querySelectorAll('section[aria-labelledby]').forEach(function (s) {
+      fixUrls(s);
+      sections[s.getAttribute('aria-labelledby')] = s;
+    });
+    var d = doc.querySelector('.bar .date');
+    if (d) $('#clock').textContent = Array.prototype.map.call(d.children, function (c) { return c.textContent.trim(); }).join(' ');
+    var what = doc.querySelector('.cover .what');
+    if (what) $('#tagline').textContent = what.textContent;
+    if (!sections['h-intro']) throw new Error('no sections');
+    note.remove();
+    var start = location.hash.slice(1);
+    open(ALL[start] ? start : 'intro');
+  }).catch(fail);
+})();
+</script>
+</body>
+</html>
