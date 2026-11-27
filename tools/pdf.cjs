@@ -27,6 +27,8 @@ const MIN_H = 810;           // 짧은 장도 16:9보다 낮아지지 않게
     imgs.forEach((i) => { i.loading = 'eager'; });
     await Promise.all(imgs.map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
     await document.fonts.ready;
+    // PDF 안에서 자기 자신을 가리키는 「PDF로 보기」는 뺀다
+    document.querySelectorAll('a[href$="portfolio.pdf"]').forEach((a) => a.remove());
     // 상대 주소는 공개 주소로 바꾼다. 장 사이 이동(#)은 그대로 둔다
     document.querySelectorAll('a[href]').forEach((a) => {
       const h = a.getAttribute('href');
