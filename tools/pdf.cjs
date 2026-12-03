@@ -1,4 +1,4 @@
-// index.html의 스물여섯 장을 한 장 한 쪽으로 찍어 portfolio.pdf를 만든다.
+// index.html의 장(지금 서른한 장)을 한 장 한 쪽으로 찍어 portfolio.pdf를 만든다.
 // 본 페이지는 고치지 않는다. 인쇄 규칙은 찍을 때만 끼워 넣는다.
 //
 //   node tools/pdf.cjs [출력 경로]
