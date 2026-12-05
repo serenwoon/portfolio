@@ -2,20 +2,22 @@
 
 정운의 포트폴리오 페이지입니다. 금융권 차세대 사업 PMO의 AI 부문에서 수행사의 AI 산출물을 검토하고 승인 기준을 세웁니다. 검토하는 눈은 직접 만들고 재 보며 길렀습니다.
 
-같은 서른한 장을 두 가지로 볼 수 있습니다.
+같은 서른두 장을 두 가지로 볼 수 있습니다.
 
 | 반응형 웹 | PDF |
 | :-- | :-- |
-| [한 페이지로 보기](https://serenwoon.github.io/portfolio/) · [창으로 보기](https://serenwoon.github.io/portfolio/windows/) | [portfolio.pdf](https://serenwoon.github.io/portfolio/portfolio.pdf) <sub>31쪽 · 7.5MB</sub> |
+| [한 페이지로 보기](https://serenwoon.github.io/portfolio/) · [창으로 보기](https://serenwoon.github.io/portfolio/windows/) | [portfolio.pdf](https://serenwoon.github.io/portfolio/portfolio.pdf) <sub>32쪽 · 7.6MB</sub> |
 | 화면 폭에 따라 12칸·8칸·4칸으로 바뀝니다. 창 판은 같은 장을 바탕화면의 창으로 엽니다. | 한 장에 한 쪽씩 담았습니다. 글자를 고를 수 있고 링크가 살아 있으며, 책갈피가 장마다 하나씩 있습니다. |
 
-<img src="assets/readme-preview.png" alt="포트폴리오 첫 두 장. 검은 바탕에 화살표와 Portfolio 제목, 이름과 연락처가 있고, 아래 Introduction 장에 라이브 화면 네 장과 소개 두 단락이 있다." width="100%">
+<img src="assets/readme-preview.png" alt="포트폴리오 첫 두 장. 검은 바탕에 화살표와 Portfolio 제목, 이름과 연락처가 있고, 아래 Profile 장에 하는 일, 성과, 만든 것, 같이 한 일, 학력이 한 줄씩 있다." width="100%">
 
 ## 무엇이 들어 있나
 
-표지, 소개, 역량 지도 다음에 묶음 다섯을 이어 붙였습니다. 회사 일(AI 산출물 검토 기준, 폐쇄망 투입 준비, PMS 네 장 — 제품, 화면, 검사와 평가, 성능과 고칠 순서), AI(quote-review, 검증 하네스, 지식 볼트), 금융(이행 검증 ledger-reconcile, 미리창구 세 장 — 제품, 대시보드, 데이터), 대회(목록, 붐비는 날 달력, 우리 마을 진단서, Drive Well, 숨은 단골, 다시, 한 걸음 세 장, Solar for Bid 세 장), 그 밖(배포와 도구, 야구 커리어 게임, 학력, 연락처)까지 서른한 장입니다. 한 장이 한 화면이고, 표지를 뺀 모든 장이 같은 머리와 꼬리를 답니다. 묶음에 든 장은 머리 왼쪽에 묶음 이름(Work · AI · Finance · Contests · More)을 달았습니다.
+표지, 한눈에 보기, 소개, 역량 지도 다음에 묶음 다섯을 이어 붙였습니다. 회사 일(AI 산출물 검토 기준, 폐쇄망 투입 준비, PMS 네 장 — 제품, 화면, 검사와 평가, 성능과 고칠 순서), AI(quote-review, 검증 하네스, 지식 볼트), 금융(이행 검증 ledger-reconcile, 미리창구 세 장 — 제품, 대시보드, 데이터), 대회(목록, 붐비는 날 달력, 우리 마을 진단서, Drive Well, 숨은 단골, 다시, 한 걸음 세 장, Solar for Bid 세 장), 그 밖(배포와 도구, 야구 커리어 게임, 학력, 연락처)까지 서른두 장입니다. 한 장이 한 화면이고, 표지를 뺀 모든 장이 같은 머리와 꼬리를 답니다. 묶음에 든 장은 머리 왼쪽에 묶음 이름(Work · AI · Finance · Contests · More)을 달았습니다.
 
 2026-12-04에 이 구성으로 바꿨습니다. 회사 일 장을 새로 넣으면서 사업과 발주처, 회사 이름은 밝히지 않고, 숫자는 이력서에 이미 공개한 것만 옮겼습니다. 착수 단계라 아직 하지 않은 코드 리뷰 · 답변 품질 평가는 계획이라고 적었고, 양식과 검토의견의 원문은 싣지 않았습니다. ledger-reconcile은 검증 하네스 카드에서 떼어 금융 묶음의 한 장으로 키웠습니다. 대회 목록은 프로필 README와 같게 열어 볼 결과물이 있는 일곱만 남겼습니다.
+
+2026-12-05에 표지 다음에 「한눈에 보기」 장을 넣었습니다. 하는 일, 성과, 만든 것, 같이 한 일, 학력을 한 줄씩 적고, 줄마다 근거가 있는 장으로 가는 링크를 달았습니다. 숫자는 이 장에서도 이력서에 이미 공개한 것만 썼습니다.
 
 카드와 장에 적은 숫자는 각 저장소 README에서 그대로 옮겼습니다. 숫자 그림(ledger-reconcile 누적 막대와 허용오차, wikilink-audit 정밀도, youtube-sentiment-pipeline 구간, agent-workflow 판정 루프, edit-receipt 영수증)은 사진이 아니라 그 숫자로 다시 그린 것입니다.
 
