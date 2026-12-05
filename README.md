@@ -9,6 +9,8 @@
 | [한 페이지로 보기](https://serenwoon.github.io/portfolio/) · [창으로 보기](https://serenwoon.github.io/portfolio/windows/) | [portfolio.pdf](https://serenwoon.github.io/portfolio/portfolio.pdf) <sub>32쪽 · 7.6MB</sub> |
 | 화면 폭에 따라 12칸·8칸·4칸으로 바뀝니다. 창 판은 같은 장을 바탕화면의 창으로 엽니다. | 한 장에 한 쪽씩 담았습니다. 글자를 고를 수 있고 링크가 살아 있으며, 책갈피가 장마다 하나씩 있습니다. |
 
+짧게 볼 때는 요약판 두 벌이 있습니다. [금융 IT기획 · PMO](https://serenwoon.github.io/portfolio/portfolio-finance.pdf) <sub>10쪽 · 1.7MB</sub>와 [AI 서비스 기획](https://serenwoon.github.io/portfolio/portfolio-ai.pdf) <sub>11쪽 · 1.9MB</sub>입니다. 같은 장에서 골라 순서만 바꿨고, 빠진 장으로 가는 링크는 이 페이지로 이어집니다.
+
 <img src="assets/readme-preview.png" alt="포트폴리오 첫 두 장. 검은 바탕에 화살표와 Portfolio 제목, 이름과 연락처가 있고, 아래 Profile 장에 하는 일, 성과, 만든 것, 같이 한 일, 학력이 한 줄씩 있다." width="100%">
 
 ## 무엇이 들어 있나
