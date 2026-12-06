@@ -383,7 +383,7 @@ body.desk {
       '<button type="button" class="b-close" aria-label="닫기">' + svg(GLYPH.close, '0 0 12 12') + '</button>' +
       '</span>');
     bar.querySelector('b').textContent = app.title;
-    bar.querySelector('.win-t span').textContent = ko ? ko.textContent : '';
+    bar.querySelector('.win-t span').textContent = ko ? (ko.getAttribute('data-short') || ko.textContent) : '';
     win.appendChild(bar);
 
     var pane = el('div', { 'class': 'pane' }), inner = el('div', { 'class': 'pane-in' });

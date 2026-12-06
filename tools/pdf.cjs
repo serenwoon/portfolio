@@ -52,6 +52,8 @@ const MIN_H = 810;           // 짧은 장도 16:9보다 낮아지지 않게
       document.querySelectorAll('a[href$="portfolio.pdf"]').forEach((a) => {
         a.href = site + 'portfolio.pdf'; a.textContent = `전체 PDF (${total}쪽)`; a.dataset.keep = '1';
       });
+      // 요약판 표지에는 요약판 링크를 두지 않는다 (자기 자신과 다른 요약판)
+      document.querySelectorAll('.cover .contacts a[href^="portfolio-"]').forEach((a) => a.remove());
       const win = document.querySelector('.cover .contacts a[href="windows/"]');
       if (win) {
         const full = win.cloneNode();
@@ -80,7 +82,7 @@ const MIN_H = 810;           // 짧은 장도 16:9보다 낮아지지 않게
       const mark = document.createElement('span');
       mark.setAttribute('role', 'heading');
       mark.setAttribute('aria-level', '2');
-      mark.textContent = ko ? `${en} — ${ko.textContent.trim()}` : en;
+      mark.textContent = ko ? `${en} — ${(ko.dataset.short || ko.textContent).trim()}` : en;
       mark.style.cssText = 'position:absolute;left:0;top:0;font-size:1px;line-height:1px;color:transparent;white-space:nowrap;pointer-events:none;';
       h.setAttribute('role', 'none');
       h.parentElement.style.position = 'relative';

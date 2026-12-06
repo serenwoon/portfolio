@@ -38,7 +38,7 @@
   --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 @media (max-width: 1199px) { :root { --cols: 8; } }
-@media (max-width: 767px) { :root { --cols: 4; --fs-body: 14px; --fs-label: 11px; } }
+@media (max-width: 767px) { :root { --cols: 4; --fs-body: 14px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--ink-950); }
@@ -87,6 +87,7 @@ p.title { line-height: 1.4; }
 .foot { margin-top: auto; padding-top: 64px; }
 .th { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 16px; row-gap: 8px; }
 .th .ko { padding-bottom: calc(var(--fs-lg) * 0.07); }
+.th .res { flex: 0 0 100%; margin-top: 4px; padding-bottom: 0; font-size: var(--fs-title); line-height: 1.35; letter-spacing: -0.01em; color: var(--text); }
 .content { margin-top: 48px; }
 
 /* 이미지 — 모서리 0, 테두리·그림자 없음, 흑백 */
@@ -102,10 +103,12 @@ p.title { line-height: 1.4; }
 .cover { min-height: 100vh; min-height: 100svh; }
 .hero { display: flex; align-items: center; gap: 0.12em; font-size: var(--fs-xl); }
 .hero .arrow { width: 1.05em; }
-.meta { margin-top: 32px; row-gap: 24px; }
+.meta { margin-top: 32px; row-gap: 24px; grid-template-rows: auto 1fr; }
 .meta .who { grid-column: 4 / 7; }
 .meta .what { grid-column: 7 / 10; }
-.meta .contacts { grid-column: 10 / 13; display: flex; flex-direction: column; gap: 12px; }
+.meta .contacts { grid-column: 10 / 13; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 12px; }
+.meta .contacts .sec { margin-top: 12px; }
+.meta .say { grid-column: 4 / 10; grid-row: 2; max-width: 22em; font-size: clamp(20px, 2vw, 28px); line-height: 1.4; letter-spacing: -0.015em; }
 .contacts a, .ct .cl a, .ct .lv a { color: var(--text-2); }
 .contacts a:hover, .ct .cl a:hover, .ct .lv a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
 .cfoot { margin-top: auto; padding-top: 64px; display: flex; flex-direction: column; gap: 4px; }
@@ -114,14 +117,14 @@ p.title { line-height: 1.4; }
 /* 02 소개 */
 .intro .pic { grid-column: 1 / 9; }
 .intro .side { grid-column: 9 / 13; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
-.paras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 16px; color: var(--text-2); font-size: var(--fs-small); }
+.paras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 16px; color: var(--text-2); font-size: var(--fs-body); line-height: 1.6; }
 .paras p:first-child { grid-column: 2 / 5; }
 .paras p:last-child { grid-column: 1 / 5; }
 
 /* 03 대표작 */
 .feat .pic { grid-column: 1 / 9; }
 .feat .side { grid-column: 9 / 13; display: flex; flex-direction: column; gap: 16px; }
-.feat .desc { color: var(--text-2); font-size: var(--fs-small); }
+.feat .desc { color: var(--text-2); font-size: var(--fs-body); line-height: 1.6; }
 .kv { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 .kv > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .rel { margin-top: 64px; row-gap: 32px; }
@@ -133,12 +136,14 @@ p.title { line-height: 1.4; }
 .entry { grid-column: span 6; }
 .entry .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .entry .row .small { flex: none; }
-.entry p { margin-top: 8px; color: var(--text-2); font-size: var(--fs-small); max-width: 500px; }
+.entry p { margin-top: 8px; color: var(--text-2); font-size: var(--fs-body); line-height: 1.6; max-width: 34em; }
+.entry .out { display: flex; align-items: baseline; gap: 12px; margin-top: 8px; color: var(--text-3); }
+.entry .out.hit .small { color: var(--text); }
 a.entry:hover .title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .ltop { margin-top: 24px; align-items: end; }
 .ltop .th { margin-top: 0; grid-column: 1 / 7; }
 .ltop .pics { grid-column: 7 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.pics .cap { grid-column: 1 / -1; margin-top: 8px; font-size: var(--fs-small); line-height: 1.45; color: var(--text-3); }
+.pics .cap { grid-column: 1 / -1; margin-top: 8px; max-width: 46em; font-size: var(--fs-small); line-height: 1.55; color: var(--text-3); }
 
 /* 작업 카드 */
 .cards { row-gap: 64px; }
@@ -146,7 +151,7 @@ a.entry:hover .title { text-decoration: underline; text-underline-offset: 4px; t
 .card .row { margin-top: 16px; display: flex; align-items: baseline; gap: 16px; }
 .card .row .title { flex: 1; }
 .card .cat { margin-top: 8px; }
-.card .desc { margin-top: 12px; color: var(--text-2); font-size: var(--fs-small); max-width: 470px; }
+.card .desc { margin-top: 12px; color: var(--text-2); font-size: var(--fs-body); line-height: 1.6; max-width: 34em; }
 .card .who { margin-top: 12px; color: var(--text-3); }
 .card:hover .title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
@@ -156,13 +161,13 @@ a.entry:hover .title { text-decoration: underline; text-underline-offset: 4px; t
 .irow { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
 .irow + .irow { margin-top: 20px; }
 .irow .title { grid-column: 1 / 4; }
-.irow p { grid-column: 4 / 11; color: var(--text-2); font-size: var(--fs-small); }
+.irow p { grid-column: 4 / 11; color: var(--text-2); font-size: var(--fs-body); line-height: 1.6; max-width: 40em; }
 .irow .tag { grid-column: 11 / 13; justify-self: end; color: var(--text-3); }
 a.irow:hover .title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 /* 08 연락처 */
 .ct .about { grid-column: 1 / 7; display: flex; flex-direction: column; gap: 16px; }
-.ct .about p { color: var(--text-2); font-size: var(--fs-small); max-width: 420px; }
+.ct .about p { color: var(--text-2); font-size: var(--fs-body); line-height: 1.6; max-width: 30em; }
 .ct .cl { grid-column: 7 / 10; display: flex; flex-direction: column; gap: 12px; }
 .ct .lv { grid-column: 10 / 13; display: flex; flex-direction: column; gap: 12px; }
 .actions { margin-top: 64px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; }
@@ -181,7 +186,7 @@ a.irow:hover .title { text-decoration: underline; text-underline-offset: 4px; te
 .r11.fig { padding: 20px 22px; gap: 12px; }
 .f-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: var(--text-2); }
 .f-note { font-size: var(--fs-label); color: var(--text-2); }
-p.f-note { line-height: 1.5; }
+p.f-note { line-height: 1.5; max-width: 50em; }
 .f-bars { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
 .f-row { display: grid; grid-template-columns: 30% minmax(0, 1fr) 2.5em; align-items: center; column-gap: 12px; }
 .f-bars.wv .f-row { grid-template-columns: 30% minmax(0, 1fr) 4em; }
@@ -259,12 +264,12 @@ p.f-note { line-height: 1.5; }
 .shot .img img { object-position: top; }
 .shot .duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
 .shot .quad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
-.shot figcaption { font-size: var(--fs-small); line-height: 1.55; color: var(--text-3); }
+.shot figcaption { max-width: 46em; font-size: var(--fs-small); line-height: 1.55; color: var(--text-3); }
 .r1610 { aspect-ratio: 16 / 10; }
 .r32 { aspect-ratio: 3 / 2; }
 .rph { aspect-ratio: 390 / 838; }
 .memo { display: flex; flex-direction: column; gap: 16px; }
-.memo .desc { color: var(--text-2); font-size: var(--fs-small); }
+.memo .desc { color: var(--text-2); font-size: var(--fs-body); line-height: 1.6; }
 
 /* 발표 자료 장 — 큰 슬라이드 한 장, 작은 슬라이드 넷, 옮겨 그린 파이프라인 */
 .deck { row-gap: 48px; align-items: start; }
@@ -293,6 +298,7 @@ p.f-note { line-height: 1.5; }
   .meta .who { grid-column: 1 / 4; }
   .meta .what { grid-column: 4 / 6; }
   .meta .contacts { grid-column: 6 / 9; }
+  .meta .say { grid-column: 1 / 6; }
   .intro .pic { grid-column: 1 / 6; }
   .intro .side { grid-column: 6 / 9; }
   .feat .pic, .feat .side { grid-column: 1 / -1; }
@@ -322,7 +328,7 @@ p.f-note { line-height: 1.5; }
   .cover { min-height: auto; }
   .hero { flex-direction: column; align-items: flex-start; gap: 16px; }
   .hero .arrow { width: 40vw; }
-  .meta .who, .meta .what, .meta .contacts { grid-column: 1 / -1; }
+  .meta .who, .meta .what, .meta .say, .meta .contacts { grid-column: 1 / -1; grid-row: auto; }
   .intro .pic { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
   .intro .side { grid-column: 1 / -1; margin-top: 32px; justify-content: flex-start; }
   .paras p:first-child, .paras p:last-child { grid-column: 1 / -1; }
@@ -342,12 +348,14 @@ p.f-note { line-height: 1.5; }
   .shot > .fig.r169 { aspect-ratio: auto; }
   .r11.fig { padding: 20px; gap: 14px; }
   .f-bars { gap: 8px; }
-  .f-lab, .f-val { font-size: 11px; }
+  .f-lab, .f-val { font-size: 12px; letter-spacing: -0.02em; }
+  .f-row { grid-template-columns: 38% minmax(0, 1fr) 2.5em; column-gap: 8px; }
+  .f-bars.wv .f-row { grid-template-columns: 40% minmax(0, 1fr) 3.6em; }
   .f-cols { column-gap: 10px; }
   .f-drow { height: 26px; }
   .f-box { padding: 12px 8px; }
   .f-back { height: 28px; }
-  .f-rr { padding: 6px 0; column-gap: 8px; font-size: 11px; }
+  .f-rr { padding: 6px 0; column-gap: 8px; font-size: 12px; }
   .deck .f-rr { grid-template-columns: 24% 10% 10% minmax(0, 1fr); }
   .deck .f-rr.f-r3 { grid-template-columns: 22% minmax(0, 1fr) minmax(0, 1fr); }
   .xflow { aspect-ratio: auto; }
@@ -360,7 +368,7 @@ p.f-note { line-height: 1.5; }
   .p-grid { grid-template-columns: minmax(0, 1fr); }
   .p-lane, .p-cell.p-none { display: none; }
   .p-step { margin-top: 10px; flex-direction: row; align-items: center; justify-content: space-between; }
-  .p-cell::before { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: 11px; color: var(--text-2); }
+  .p-cell::before { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: 12px; color: var(--text-2); }
   .p-cell.p-up::before { color: var(--gray-600); }
   .shot.narrow, .shots .memo { grid-column: 1 / -1; }
   .shots .memo { order: 4; }
@@ -409,7 +417,7 @@ p.f-note { line-height: 1.5; }
   .deck .f-rr.f-r4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 6px; }
   .f-rr.f-r4.f-rh { display: none; }
   .f-rr.f-r4 > span:first-child, .f-rr.f-r4 > span:nth-child(2) { grid-column: 1 / -1; }
-  .f-rr.f-r4 > span[data-k]::before { content: attr(data-k); display: block; font-size: 11px; color: var(--text-3); }
+  .f-rr.f-r4 > span[data-k]::before { content: attr(data-k); display: block; font-size: 12px; color: var(--text-3); }
   .f-flow.f3 { grid-template-columns: 1fr; }
 }
 
@@ -433,12 +441,16 @@ p.f-note { line-height: 1.5; }
 <div class="grid meta">
 <div class="who label">정운 JeongWoon</div>
 <div class="what label r">AI PMO · Finance</div>
+<p class="say">금융권 차세대 사업의 PMO에서 AI 부문을 맡아, 수행사가 AI로 만든 산출물을 발주처 편에서 검토합니다.</p>
 <div class="contacts">
 <span class="label r">My Contacts</span>
 <a class="small" href="https://github.com/serenwoon">github.com/serenwoon</a>
 <a class="small" href="mailto:wjddns5161@gmail.com">wjddns5161@gmail.com</a>
+<span class="label r sec">Other Formats</span>
 <a class="small" href="windows/">창으로 보기</a>
-<a class="small" href="portfolio.pdf">PDF로 보기</a>
+<a class="small" href="portfolio.pdf">PDF로 보기 · 32쪽</a>
+<a class="small" href="portfolio-finance.pdf">요약판 · 금융 IT기획 10쪽</a>
+<a class="small" href="portfolio-ai.pdf">요약판 · AI 서비스 기획 11쪽</a>
 </div>
 </div>
 <div class="cfoot"><span class="label num">04 Dec</span><span class="numeral">2026</span></div>
@@ -456,8 +468,8 @@ p.f-note { line-height: 1.5; }
 </div>
 <div class="mrow grid">
 <span class="m-g heading">성과</span>
-<div class="m-c"><p class="title">참여한 제안 4건 가운데 3건이 수주됐고, 지금 사업은 제안 단계부터 AI 파트를 맡았습니다.</p><p class="small num t3">AI 검토 양식 11종 · 운영 승인 기준 24항목(초안, 협의해 확정)</p></div>
-<div class="m-l"><a class="small" href="#h-review">AI Review</a></div>
+<div class="m-c"><p class="title">참여한 제안 4건 가운데 3건이 수주됐고, 지금 사업은 제안 단계부터 AI 파트를 맡았습니다.</p><p class="small num t3">AI 검토 양식 11종 · 운영 승인 기준 24항목(초안, 협의해 확정) · AI로 작성한 사업수행계획서와 수행전략을 고객사에 제출</p></div>
+<div class="m-l"><a class="small" href="#h-review">AI Review</a><a class="small" href="#h-closed">Closed Network</a></div>
 </div>
 <div class="mrow grid">
 <span class="m-g heading">만든 것</span>
@@ -525,7 +537,7 @@ p.f-note { line-height: 1.5; }
 
 <section class="spread deep" aria-labelledby="h-review">
 <div class="bar"><div class="grp"><span class="label">AI Portfolio</span><span class="numeral">Work</span></div><div class="date"><span class="label num">04 Dec</span><span class="numeral">2026</span></div></div>
-<div class="th"><h2 class="lg" id="h-review">AI Review</h2><span class="label r t3 ko">수행사 AI 산출물 검토 기준</span></div>
+<div class="th"><h2 class="lg" id="h-review">AI Review</h2><span class="ko res" data-short="수행사 AI 산출물 검토 기준">수행사의 AI 산출물을 판정할 양식 11종을 착수 단계에 세웠습니다.</span></div>
 <p class="eyebrow">금융권 차세대 사업 PMO · AI 부문 · 2026.11 ~ (18개월) · 착수 단계</p>
 <div class="grid content deck">
 <div class="fig w8" role="img" aria-label="AI 산출물 여섯 갈래마다 보는 것과 만든 양식, 지금 상태를 적은 표입니다. AI가 쓴 코드는 활용 기준 점검표 23항목과 생산성 실측표를 준비했고 표본 리뷰는 구현 단계 계획입니다. AI 매뉴얼과 챗봇은 지식 원천 관리대장과 지표 다섯 개의 평가 기록표를 준비했고 평가는 테스트 단계 계획입니다. 운영 승인 점검표 24항목(필수 20, 권장 4)은 초안이고 협의해 확정합니다. AI가 만든 문서와 화면은 표본 점검표, AI 보안은 OWASP LLM Top 10 기준 진단 계획서 초안, AI 요구사항은 추적표 32줄로 대조했습니다.">
@@ -557,7 +569,7 @@ p.f-note { line-height: 1.5; }
 
 <section class="spread" aria-labelledby="h-closed">
 <div class="bar"><div class="grp"><span class="label">AI Portfolio</span><span class="numeral">Work</span></div><div class="date"><span class="label num">04 Dec</span><span class="numeral">2026</span></div></div>
-<div class="th"><h2 class="lg" id="h-closed">Closed Network</h2><span class="label r t3 ko">폐쇄망 투입 준비</span></div>
+<div class="th"><h2 class="lg" id="h-closed">Closed Network</h2><span class="ko res" data-short="폐쇄망 투입 준비">폐쇄망에 들어가기 전에 양식 47종과 검토의견 21건을 끝냈습니다.</span></div>
 <p class="eyebrow">금융권 차세대 사업 PMO · 2026.11 · 투입 전 준비와 수행사 산출물 검토</p>
 <div class="grid content deck">
 <div class="fig w8" role="img" aria-label="투입 전에 AI로 PMO 양식 47종을 고객사 양식판으로 만들고 반입 목록을 준비해, 투입 뒤 폐쇄망에서는 AI 없이 그 양식으로 일하는 흐름입니다. 아래는 수행사 테일러링 내역서 98행을 발주 문서와 수행계획서 두 가지와 대조해 검토의견 21건을 쓴 흐름입니다.">
@@ -577,11 +589,12 @@ p.f-note { line-height: 1.5; }
 </div>
 <div class="memo">
 <p class="title">투입 뒤 폐쇄망에서는 AI를 쓸 수 없어서, 쓸 수 있는 동안 양식과 검토를 끝내 두었습니다.</p>
-<p class="desc">투입 전에 PMO가 쓸 양식 47종(보고서 · 회의록 · 관리대장 · 보안 서식)을 AI로 고객사 양식판으로 만들고, 폐쇄망에 들고 들어갈 반입 목록까지 준비했습니다.</p>
+<p class="desc">투입 전에 PMO가 쓸 양식 47종(보고서 · 회의록 · 관리대장 · 보안 서식)을 AI로 고객사 양식판으로 만들고, 폐쇄망에 들고 들어갈 반입 목록까지 준비했습니다. AI로 작성한 PMO 사업수행계획서와 수행전략은 고객사에 직접 제출했습니다.</p>
 <p class="desc">AI 부문 밖에서는 수행사의 산출물 테일러링 내역서 98행을 발주 문서 · 수행계획서와 대조해 검토의견 21건을 썼습니다.</p>
 <div class="kv">
 <div><span class="label r t3">Forms</span><span class="small num">PMO 양식 47종 · 고객사 양식판</span></div>
 <div><span class="label r t3">Review</span><span class="small num">테일러링 98행 → 검토의견 21건</span></div>
+<div><span class="label r t3">Submitted</span><span class="small">PMO 사업수행계획서 · 수행전략 · 고객사 제출</span></div>
 <div><span class="label r t3">Stage</span><span class="small">투입 전 · 2026.11</span></div>
 </div>
 </div>
@@ -591,7 +604,7 @@ p.f-note { line-height: 1.5; }
 
 <section class="spread deep" aria-labelledby="h-pms">
 <div class="bar"><div class="grp"><span class="label">AI Portfolio</span><span class="numeral">Work</span></div><div class="date"><span class="label num">04 Dec</span><span class="numeral">2026</span></div></div>
-<div class="th"><h2 class="lg" id="h-pms">PMS</h2><span class="label r t3 ko">사내 과제 · 프로젝트 관리 시스템</span></div>
+<div class="th"><h2 class="lg" id="h-pms">PMS</h2><span class="ko res" data-short="사내 과제 · 프로젝트 관리 시스템">설계는 제가 하고 개발은 에이전트에 맡겨, 자동 검사 1,919건을 통과시켰습니다.</span></div>
 <p class="eyebrow">사내 과제 · 아키텍처 설계 · v0.6 – v0.47 · 2026.09.28 – 10.16</p>
 <div class="grid content feat">
 <figure class="shot pic">
@@ -616,7 +629,7 @@ p.f-note { line-height: 1.5; }
 
 <section class="spread" aria-labelledby="h-pms-screens">
 <div class="bar"><div class="grp"><span class="label">AI Portfolio</span><span class="numeral">Work</span></div><div class="date"><span class="label num">04 Dec</span><span class="numeral">2026</span></div></div>
-<div class="th"><h2 class="lg" id="h-pms-screens">Screens</h2><span class="label r t3 ko">PMS 화면</span></div>
+<div class="th"><h2 class="lg" id="h-pms-screens">Screens</h2><span class="ko res" data-short="PMS 화면">일정과 테스트 수행을 한 계정으로 잇고, 색은 뜻이 있는 곳에만 남겼습니다.</span></div>
 <p class="eyebrow">PMS v0.40 · 가상 자료 · 2026.10.13 캡처</p>
 <div class="grid content deck">
 <figure class="shot half">
@@ -644,7 +657,7 @@ p.f-note { line-height: 1.5; }
 
 <section class="spread alt" aria-labelledby="h-pms-checks">
 <div class="bar"><div class="grp"><span class="label">AI Portfolio</span><span class="numeral">Work</span></div><div class="date"><span class="label num">04 Dec</span><span class="numeral">2026</span></div></div>
-<div class="th"><h2 class="lg" id="h-pms-checks">Checks</h2><span class="label r t3 ko">PMS 검사와 평가</span></div>
+<div class="th"><h2 class="lg" id="h-pms-checks">Checks</h2><span class="ko res" data-short="PMS 검사와 평가">전체 검사를 57건에서 1,919건으로 늘리며 판마다 다시 돌렸습니다.</span></div>
 <p class="eyebrow">전체 검사 기록 2026.09.28 – 10.16 · 평가 두 번(v0.9 · v0.37)</p>
 <div class="grid content deck">
 <div class="fig w8" role="img" aria-label="PMS 전체 검사 실행 기록입니다. 실행 대비 통과는 v0.7 57 중 57, v0.11 154 중 154, v0.17 281 중 281, v0.18 298 중 296, v0.20 326 중 322, v0.23 372 중 372, v0.27 417 중 417, v0.34 826 중 826, v0.37 868 중 868, v0.38 1,044 중 1,044, v0.39 1,203 중 1,203, v0.40 1,217 중 1,217, v0.47 1,919 중 1,919입니다. v0.18은 로컬 D1 연결 끊김으로, v0.20은 없는 폴더 ID를 넣던 기존 테스트 때문에 실패했고 관련 검사만 다시 돌렸습니다. 개발 중 자동 검사이며 사용 기록이 아닙니다.">
@@ -689,7 +702,7 @@ p.f-note { line-height: 1.5; }
 
 <section class="spread deep" aria-labelledby="h-pms-measure">
 <div class="bar"><div class="grp"><span class="label">AI Portfolio</span><span class="numeral">Work</span></div><div class="date"><span class="label num">04 Dec</span><span class="numeral">2026</span></div></div>
-<div class="th"><h2 class="lg" id="h-pms-measure">Measure</h2><span class="label r t3 ko">PMS 성능과 고칠 순서</span></div>
+<div class="th"><h2 class="lg" id="h-pms-measure">Measure</h2><span class="ko res" data-short="PMS 성능과 고칠 순서">화면 응답을 6.9초에서 0.13초로 줄이고, 고칠 순서는 써 본 결과로 정했습니다.</span></div>
 <p class="eyebrow">부하 시험 v0.37 → v0.38 · 2026.10.12 · 다음 판 역할 평가 2026.10.20</p>
 <div class="grid content deck">
 <div class="fig half" role="img" aria-label="같은 노트북에서 잰 부하 시험입니다. 200명 근무 부하의 화면 응답 p95는 v0.37 6.9초에서 v0.38 0.13초로, 100명이 1분에 5건씩 저장할 때 화면 복귀는 16.1초에서 0.07초로 줄었습니다.">
@@ -734,7 +747,7 @@ p.f-note { line-height: 1.5; }
 
 <section class="spread paper" aria-labelledby="h-featured">
 <div class="bar"><div class="grp"><span class="label">AI Portfolio</span><span class="numeral">AI</span></div><div class="date"><span class="label num">04 Dec</span><span class="numeral">2026</span></div></div>
-<div class="th"><h2 class="lg" id="h-featured">Featured</h2><span class="label r t3 ko">대표작</span></div>
+<div class="th"><h2 class="lg" id="h-featured">Featured</h2><span class="ko res" data-short="대표작">문서 AI가 뽑은 인용 793칸을 원문과 한 칸씩 맞춰 보는 화면을 만들었습니다.</span></div>
 <div class="grid content feat">
 <a class="img r169 pic" href="https://serenwoon.github.io/quote-review/"><img src="assets/bw-quote-review-16x9.png" width="1400" height="788" loading="lazy" alt="quote-review 화면입니다. 위에 인용 793칸의 자리 분포와 대조 격자, 사람 판정 수가 있고, 아래에 문서 20건 목록과 인용 표가 있습니다."></a>
 <div class="side">
@@ -771,7 +784,7 @@ p.f-note { line-height: 1.5; }
 
 <section class="spread" aria-labelledby="h-harnesses">
 <div class="bar"><div class="grp"><span class="label">AI Portfolio</span><span class="numeral">AI</span></div><div class="date"><span class="label num">04 Dec</span><span class="numeral">2026</span></div></div>
-<div class="th"><h2 class="lg" id="h-harnesses">Harnesses</h2><span class="label r t3 ko">검증 하네스</span></div>
+<div class="th"><h2 class="lg" id="h-harnesses">Harnesses</h2><span class="ko res" data-short="검증 하네스">도구 셋의 숫자를 다시 재서, 틀린 것은 고치고 못 넘은 것은 못 넘었다고 적었습니다.</span></div>
 <div class="grid content cards three">
 <a class="card" href="https://github.com/serenwoon/wikilink-audit">
 <div class="fig r43" role="img" aria-label="같은 봉인 라벨로 잰 정밀도입니다. 첫 실측 0.190, 분모 정의를 바꾼 뒤 0.469, 해석기를 고친 뒤 1.000, 라벨 오류를 정정한 값 0.980입니다.">
@@ -820,7 +833,7 @@ p.f-note { line-height: 1.5; }
 
 <section class="spread deep" aria-labelledby="h-vault">
 <div class="bar"><div class="grp"><span class="label">AI Portfolio</span><span class="numeral">AI</span></div><div class="date"><span class="label num">04 Dec</span><span class="numeral">2026</span></div></div>
-<div class="th"><h2 class="lg" id="h-vault">Vault</h2><span class="label r t3 ko">지식 온톨로지</span></div>
+<div class="th"><h2 class="lg" id="h-vault">Vault</h2><span class="ko res" data-short="지식 온톨로지">노트 1,415편을 종류와 링크로 이어, 링크의 99.7%가 실제 노트에 닿습니다.</span></div>
 <p class="eyebrow">Obsidian 볼트 · 2026.07.30부터 · 2026.11.27에 잰 값</p>
 <div class="grid content feat">
 <figure class="shot pic">
@@ -860,7 +873,7 @@ p.f-note { line-height: 1.5; }
 
 <section class="spread alt" aria-labelledby="h-ledger">
 <div class="bar"><div class="grp"><span class="label">AI Portfolio</span><span class="numeral">Finance</span></div><div class="date"><span class="label num">04 Dec</span><span class="numeral">2026</span></div></div>
-<div class="th"><h2 class="lg" id="h-ledger">Ledger</h2><span class="label r t3 ko">이행 검증 하네스</span></div>
+<div class="th"><h2 class="lg" id="h-ledger">Ledger</h2><span class="ko res" data-short="이행 검증 하네스">건수와 금액 합계만 맞추는 이행 검증이 결함 11종 중 7종을 놓치는 것을 쟀습니다.</span></div>
 <p class="eyebrow">ledger-reconcile · 합성 원장 · 2026.08</p>
 <div class="grid content deck">
 <div class="fig w8" role="img" aria-label="대조를 어디까지 돌리느냐에 따라 잡는 결함 수입니다. 심어 둔 11종 중 건수만 2종, 금액 합계까지 4종, 건별 대조까지 8종, 재계산까지 11종입니다.">
@@ -903,7 +916,7 @@ p.f-note { line-height: 1.5; }
 
 <section class="spread" aria-labelledby="h-miri">
 <div class="bar"><div class="grp"><span class="label">AI Portfolio</span><span class="numeral">Finance</span></div><div class="date"><span class="label num">04 Dec</span><span class="numeral">2026</span></div></div>
-<div class="th"><h2 class="lg kt" id="h-miri">미리창구</h2><span class="label r t3 ko">시니어 금융 연습</span></div>
+<div class="th"><h2 class="lg kt" id="h-miri">미리창구</h2><span class="ko res" data-short="시니어 금융 연습">시니어가 송금을 연습하는 서비스에서 데이터와 숫자 검증을 맡았습니다.</span></div>
 <p class="eyebrow">원티드 AI Championship 2026 · 데이터·배치 · 2026.09.06 – 09.20</p>
 <div class="grid content feat">
 <figure class="shot pic">
@@ -930,7 +943,7 @@ p.f-note { line-height: 1.5; }
 
 <section class="spread deep" aria-labelledby="h-miri-screens">
 <div class="bar"><div class="grp"><span class="label">AI Portfolio</span><span class="numeral">Finance</span></div><div class="date"><span class="label num">04 Dec</span><span class="numeral">2026</span></div></div>
-<div class="th"><h2 class="lg" id="h-miri-screens">Screens</h2><span class="label r t3 ko">미리창구 담당자 대시보드</span></div>
+<div class="th"><h2 class="lg" id="h-miri-screens">Screens</h2><span class="ko res" data-short="미리창구 담당자 대시보드">대시보드에 나오는 숫자와 AI 제안 문장을 맡았습니다.</span></div>
 <p class="eyebrow">원티드 AI Championship 2026 · 배포판 캡처 · 2026.10.01</p>
 <div class="grid content deck">
 <figure class="shot wide">
@@ -951,7 +964,7 @@ p.f-note { line-height: 1.5; }
 
 <section class="spread" aria-labelledby="h-miri-data">
 <div class="bar"><div class="grp"><span class="label">AI Portfolio</span><span class="numeral">Finance</span></div><div class="date"><span class="label num">04 Dec</span><span class="numeral">2026</span></div></div>
-<div class="th"><h2 class="lg" id="h-miri-data">Data</h2><span class="label r t3 ko">미리창구 데이터·배치</span></div>
+<div class="th"><h2 class="lg" id="h-miri-data">Data</h2><span class="ko res" data-short="미리창구 데이터·배치">API와 배포 파일의 숫자 216칸을 기대값과 모두 맞췄습니다.</span></div>
 <p class="eyebrow">원티드 AI Championship 2026 · 합성 데이터가 대시보드에 닿기까지</p>
 <div class="grid content deck">
 <div class="fig w8" role="img" aria-label="합성 데이터가 대시보드 API에 닿기까지입니다. 합성 세션 312건이 단계 이벤트 1,046건, 집계 행 633개가 되고, 운영 대조에서 216칸이 기대값과 일치했습니다. 모두 합성 데이터입니다.">
@@ -997,34 +1010,41 @@ p.f-note { line-height: 1.5; }
 <div class="grid entries">
 <div class="entry">
 <div class="row"><span class="title">한국체육산업개발 공공데이터 활용 경진대회</span><span class="small num t3">(2026.11.30 – 12.01)</span></div>
+<div class="out"><span class="label r">Result</span><span class="small num">제출 · 발표 12.21</span></div>
 <p>개인으로 참가해 「붐비는 날 달력」을 냈습니다. 공연 때문에 올림픽공원 주차장이 붐비는 날과 시간을 13주 앞까지 달력과 캘린더 구독으로 알려 줍니다.</p>
 <a class="link small" href="https://serenwoon.github.io/olpark-calendar/"><span class="t">serenwoon.github.io/olpark-calendar</span><svg class="arrow" viewBox="0 0 160 48" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" aria-hidden="true"><path d="M2 24 H156"/><path d="M156 24 C140 22 128 12 124 2"/><path d="M156 24 C140 26 128 36 124 46"/></svg></a>
 </div>
 <div class="entry">
 <div class="row"><span class="title">제주 AI·빅데이터 활용 AI Agent 개발 챌린지</span><span class="small num t3">(2026.11.14 – 11.19)</span></div>
+<div class="out hit"><span class="label r">Result</span><span class="small num">참가팀 상호평가 1위 · 미수상</span></div>
 <p>개인으로 참가해 「우리 마을 진단서」를 냈습니다. 숫자는 코드가 내고 AI는 질문 이해와 요약만 맡는 구조로, 215개 질문을 실제로 돌려 검증했습니다. 참가팀 상호평가(Elo)는 350건 중 1위였습니다(최종 수상은 못 했습니다).</p>
 </div>
 <div class="entry">
 <div class="row"><span class="title">현대자동차그룹 차량용 앱 개발 공모전</span><span class="small num t3">(2026.10.27 – 11.15)</span></div>
+<div class="out"><span class="label r">Result</span><span class="small num">팀 제출</span></div>
 <p>5인 팀 「Drive Well」에서 판정 엔진(판정 규칙 · 점수 계산 · 골든 테스트 · 부하 측정)을 맡았습니다.</p>
 <a class="link small" href="https://github.com/Drive-well-hyundai/drive-well"><span class="t">Drive-well-hyundai/drive-well</span><svg class="arrow" viewBox="0 0 160 48" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" aria-hidden="true"><path d="M2 24 H156"/><path d="M156 24 C140 22 128 12 124 2"/><path d="M156 24 C140 26 128 36 124 46"/></svg></a>
 </div>
 <div class="entry">
 <div class="row"><span class="title">LOTTE AX Challenge 2026 · 롯데호텔 과제</span><span class="small num t3">(2026.10.28 – 11.04)</span></div>
+<div class="out"><span class="label r">Result</span><span class="small num">예선 제출</span></div>
 <p>개인으로 참가해 「숨은 단골」 기획을 예선에 냈습니다. 첫 단계인 동일 고객 식별을 합성 고객 자료로 먼저 쟀습니다.</p>
 <a class="link small" href="https://github.com/serenwoon/hotel-identity-synthetic"><span class="t">hotel-identity-synthetic</span><svg class="arrow" viewBox="0 0 160 48" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" aria-hidden="true"><path d="M2 24 H156"/><path d="M156 24 C140 22 128 12 124 2"/><path d="M156 24 C140 26 128 36 124 46"/></svg></a>
 </div>
 <div class="entry">
 <div class="row"><span class="title">원티드 AI Championship 2026</span><span class="small num t3">(2026.09.06 – 09.20)</span></div>
+<div class="out"><span class="label r">Result</span><span class="small num">팀 제출</span></div>
 <p>5인 팀의 데이터·배치 담당으로 담당자 대시보드의 집계 쿼리를 썼습니다. 같은 숫자를 원본 이벤트 · 집계 CSV · 정적 CSV · 대시보드 캡처 네 곳에서 맞춰 봤습니다.</p>
 </div>
 <div class="entry">
 <div class="row"><span class="title">MABC 2026</span><span class="small num t3">(2026.08.26 – 09.19)</span></div>
+<div class="out hit"><span class="label r">Result</span><span class="small num">결선 진출 · 포스터 발표</span></div>
 <p>개인으로 참가해 결선에 올랐고 결선작 「다시, 한 걸음」을 기획했습니다. Hermes 안의 Solar Pro 4에 구현을 지시하고 검증해 포스터 세션에서 발표했습니다.</p>
 <a class="link small" href="https://one-step-beta.vercel.app"><span class="t">one-step-beta.vercel.app</span><svg class="arrow" viewBox="0 0 160 48" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" aria-hidden="true"><path d="M2 24 H156"/><path d="M156 24 C140 22 128 12 124 2"/><path d="M156 24 C140 26 128 36 124 46"/></svg></a>
 </div>
 <div class="entry">
 <div class="row"><span class="title">JunctionX Korea 2026 · Upstage 트랙</span><span class="small num t3">(2026.08.21 – 08.23)</span></div>
+<div class="out"><span class="label r">Result</span><span class="small num">최종 제출</span></div>
 <p>4인 팀에서 「Solar for Bid」의 기획과 AI 파이프라인을 맡았습니다.</p>
 </div>
 </div>
