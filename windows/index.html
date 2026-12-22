@@ -222,31 +222,21 @@ body.desk {
 
   // 바탕화면에 놓는 것. tabs 는 [본 페이지 장의 aria-labelledby, 탭 이름]
   var DESK = [
-    { id: 'intro', label: '소개', title: 'Introduction', tabs: [['h-intro']] },
     { id: 'profile', label: '한눈에 보기', title: 'Profile', tabs: [['h-profile']] },
-    { id: 'map', label: '역량 지도', title: 'Map', tabs: [['h-map']] },
+    { id: 'pms', label: 'PMS', title: 'PMS', tabs: [['h-pms', '고친 이야기'], ['h-pms-build', '설계와 측정']] },
     { id: 'review', label: 'AI 검토 기준', title: 'AI Review', tabs: [['h-review']] },
-    { id: 'closed', label: '폐쇄망 준비', title: 'Closed Network', tabs: [['h-closed']] },
-    { id: 'pms', label: 'PMS', title: 'PMS', tabs: [['h-pms', '제품'], ['h-pms-screens', '화면'], ['h-pms-checks', '검사와 평가'], ['h-pms-measure', '성능과 순서']] },
-    { id: 'quote', label: 'quote-review', title: 'quote-review', tabs: [['h-featured']] },
-    { id: 'harness', label: '검증 하네스', title: 'Harnesses', tabs: [['h-harnesses']] },
-    { id: 'vault', label: '지식 볼트', title: 'Vault', tabs: [['h-vault']] },
     { id: 'ledger', label: '이행 검증', title: 'Ledger', tabs: [['h-ledger']] },
-    { id: 'contests', label: '대회', title: 'Experience', tabs: [['h-experience']], folder: true },
-    { id: 'shipped', label: '배포와 도구', title: 'Shipped', tabs: [['h-shipped']] },
+    { id: 'harness', label: '검증 하네스', title: 'Harnesses', tabs: [['h-harnesses']] },
+    { id: 'contests', label: '대회', title: 'Contests', tabs: [['h-contests']], folder: true },
     { id: 'game', label: '야구 커리어 게임', title: '야구 커리어 게임', tabs: [['h-game']] },
-    { id: 'education', label: '학력', title: 'Education', tabs: [['h-education']] },
     { id: 'contact', label: '연락처', title: 'Contact', tabs: [['h-contact']] }
   ];
-  // 대회 폴더 안. match 는 대회 목록 제목의 앞부분. 최근 것부터
+  // 대회 폴더 안. 최근 것부터
   var WORKS = [
     { id: 'olpark', label: '붐비는 날 달력', title: '붐비는 날 달력', match: '한국체육산업개발', tabs: [['h-olpark']] },
     { id: 'maeul', label: '우리 마을 진단서', title: '우리 마을 진단서', match: '제주', tabs: [['h-maeul']] },
     { id: 'drivewell', label: 'Drive Well', title: 'Drive Well', match: '현대자동차그룹', tabs: [['h-drivewell']] },
-    { id: 'lotte', label: '숨은 단골', title: '숨은 단골', match: 'LOTTE', tabs: [['h-lotte']] },
-    { id: 'miri', label: '미리창구', title: '미리창구', match: '원티드', tabs: [['h-miri', '제품'], ['h-miri-screens', '대시보드'], ['h-miri-data', '데이터']] },
-    { id: 'onestep', label: '다시, 한 걸음', title: '다시, 한 걸음', match: 'MABC', tabs: [['h-onestep', '제품'], ['h-onestep-deck', '발표 자료'], ['h-onestep-split', '판단 분담']] },
-    { id: 'solar', label: 'Solar for Bid', title: 'Solar for Bid', match: 'JunctionX', tabs: [['h-solar', '제품'], ['h-solar-deck', '화면 시안'], ['h-solar-pipeline', '파이프라인']] }
+    { id: 'miri', label: '미리창구', title: '미리창구', match: '원티드', tabs: [['h-miri']] }
   ];
   var ALL = {};
   DESK.concat(WORKS).forEach(function (a) { ALL[a.id] = a; });
@@ -340,7 +330,7 @@ body.desk {
   function dressFolder(sec) {
     var files = el('div', { 'class': 'files', role: 'group', 'aria-label': '출품작 창' });
     WORKS.forEach(function (w) { files.appendChild(iconButton(w)); });
-    var top = sec.querySelector('.ltop');
+    var top = sec.querySelector('.ltop, .th');
     if (top) top.insertAdjacentElement('afterend', files); else sec.appendChild(files);
     sec.querySelectorAll('.entry').forEach(function (en) {
       var t = en.querySelector('.title');

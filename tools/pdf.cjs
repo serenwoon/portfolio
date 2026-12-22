@@ -1,4 +1,4 @@
-// index.html의 장(지금 서른두 장)을 한 장 한 쪽으로 찍어 portfolio.pdf를 만든다.
+// index.html의 장(지금 열네 장)을 한 장 한 쪽으로 찍어 portfolio.pdf를 만든다.
 // 본 페이지는 고치지 않는다. 인쇄 규칙은 찍을 때만 끼워 넣는다.
 //
 //   node tools/pdf.cjs [출력 경로]
@@ -13,9 +13,9 @@ const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 // 요약판에 싣는 장. 이름은 장의 aria-labelledby, 표지는 cover
 const SETS = {
   // 금융 IT기획 · PMO — 회사 일, 금융, 문서 대조 순서
-  finance: ['cover', 'h-profile', 'h-review', 'h-closed', 'h-pms', 'h-pms-measure', 'h-ledger', 'h-miri', 'h-featured', 'h-contact'],
+  finance: ['cover', 'h-profile', 'h-review', 'h-pms', 'h-pms-build', 'h-ledger', 'h-miri', 'h-harnesses', 'h-contact'],
   // AI 서비스 기획 — 회사 일, AI, 최근 대회 순서
-  ai: ['cover', 'h-profile', 'h-review', 'h-pms', 'h-pms-measure', 'h-featured', 'h-harnesses', 'h-olpark', 'h-maeul', 'h-onestep', 'h-contact'],
+  ai: ['cover', 'h-profile', 'h-pms', 'h-review', 'h-harnesses', 'h-olpark', 'h-maeul', 'h-contests', 'h-contact'],
 };
 
 const ROOT = path.resolve(__dirname, '..');
@@ -29,7 +29,7 @@ const WIDTH = 1440;          // 데스크톱 12칸 그리드가 그대로 나오
 const MIN_H = 810;           // 짧은 장도 16:9보다 낮아지지 않게
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
   const page = await browser.newPage({ viewport: { width: WIDTH, height: MIN_H } });
   // 등장 효과를 끄면 모든 장이 처음부터 보인다
   await page.emulateMedia({ reducedMotion: 'reduce' });
